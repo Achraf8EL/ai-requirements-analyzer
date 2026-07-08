@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    container_name: ai-requirements-analyzer
+    ports:
+      - "3000:3000"
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      DATABASE_URL: "file:/app/prisma/dev.db"
+    volumes:
+      - sqlite_data:/app/prisma
+
+volumes:
+  sqlite_data:
